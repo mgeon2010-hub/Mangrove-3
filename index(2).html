@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061b29">
+  <meta name="description" content="맹그로브의 해안 침식 완화와 염분 배제 원리를 실제 3D 실시간 장면으로 탐구하는 교육용 웹 시뮬레이션">
+  <title>MANGROVE LAB · 3D 생태 시뮬레이션</title>
+  <style>
+    :root{--bg:#061925;--panel:#0b2635;--panel2:#103344;--line:rgba(164,220,228,.16);--ink:#effbfb;--muted:#a7c4cc;--mint:#72e4c1;--cyan:#69d9f0;--gold:#f6bd73;--shadow:0 24px 70px rgba(0,0,0,.3)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 16% -8%,#194d58 0,transparent 36%),radial-gradient(ellipse at 100% 28%,#0d3a49 0,transparent 35%),linear-gradient(145deg,#071e2b,#04131e 72%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Noto Sans KR",sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.shell{max-width:1500px;margin:auto;padding:28px 24px 44px}
+    header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:20px}.eyebrow{font-size:10px;letter-spacing:.22em;color:#7ce8d0;font-weight:850}.brand{display:flex;align-items:center;gap:10px}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#2eaa91,#1c7280);display:grid;place-items:center;font-size:20px;box-shadow:0 7px 24px #0c675855}h1{font-size:clamp(27px,3.2vw,42px);line-height:1.13;letter-spacing:-.055em;margin:9px 0 10px}.intro{max-width:890px;color:#b4cdd3;font-size:13px;line-height:1.75}.livepill{display:flex;align-items:center;gap:9px;border:1px solid #4bcaa766;background:#1b896b1b;padding:10px 14px;border-radius:99px;color:#c5ffeb;font-size:11px;font-weight:750;white-space:nowrap}.live-dot{height:8px;width:8px;border-radius:50%;background:#5cf0bd;box-shadow:0 0 0 0 #5cf0bd77;animation:pulse 1.6s infinite}@keyframes pulse{70%{box-shadow:0 0 0 9px #5cf0bd00}}
+    .topnote{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:#0a2b3b99;color:#c0d8dc;font-size:11px;line-height:1.65;margin-bottom:17px}.topnote b{color:#fff}
+    .tabs{display:flex;gap:8px;margin-bottom:14px}.tab{border:1px solid var(--line);color:#b5ced5;background:#0a2938c9;padding:10px 15px;border-radius:12px;font-size:12px;font-weight:760;transition:.25s}.tab.active{color:#edfffb;background:linear-gradient(135deg,#167e76,#13556a);border-color:#65d9c3;box-shadow:0 8px 24px #0b776333}.tab:hover{transform:translateY(-1px)}
+    .layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,.78fr);gap:16px;align-items:stretch}.stagecard,.sidecard,.infocard{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#103447f2,#092333f5);box-shadow:var(--shadow);overflow:hidden;min-width:0}.stagehead{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:18px 19px 12px}.stage-title{font-weight:850;font-size:16px;letter-spacing:-.025em}.stage-desc{font-size:11px;color:var(--muted);line-height:1.55;margin-top:5px}.scene-badge{font-size:10px;color:#c2f8ef;border:1px solid #5fd4c34a;border-radius:99px;padding:6px 9px;white-space:nowrap;background:#4ccbb511}.viewport{position:relative;height:clamp(390px,49vw,630px);min-height:360px;margin:0 12px 12px;border-radius:17px;overflow:hidden;border:1px solid #8bcbd833;background:radial-gradient(ellipse at 50% 38%,#16465b,#061d2c 75%)}#world{width:100%;height:100%;display:block;touch-action:none;outline:none}.canvas-overlay{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:12px}.overlay-top,.overlay-bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.overlay-chip{background:#051a2bc9;border:1px solid #b8e8ea2e;color:#e2f8f6;border-radius:99px;padding:7px 10px;font-size:10px;backdrop-filter:blur(7px)}.overlay-tip{font-size:10px;color:#d4edf0;background:#062032a8;padding:7px 10px;border-radius:9px;backdrop-filter:blur(7px)}.stage-foot{padding:0 17px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#9db9c2;font-size:10px}.legend{display:flex;gap:13px;flex-wrap:wrap}.leg{display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px currentColor}
+    .sidecard{padding:17px 16px 15px}.sidehead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.sidehead h2{font-size:14px;margin:0}.tinybadge{border-radius:99px;background:#4bd0ad18;border:1px solid #69dfc53d;color:#b8fce9;font-size:9px;padding:5px 8px}.control{padding:12px 12px 11px;border:1px solid #a6d7df1e;background:#051c2a66;border-radius:13px;margin-bottom:9px}.ctop{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:8px;font-size:11px;color:#d9edf0}.ctop strong{font-size:12px;color:#fff;font-variant-numeric:tabular-nums}input[type=range]{display:block;width:100%;accent-color:#6be0c5;cursor:pointer}input[type=range]:focus-visible{outline:2px solid #78edda;outline-offset:3px;border-radius:5px}.hint{font-size:9px;line-height:1.5;color:#8baab5;margin-top:6px}.presets{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 15px}.preset,.smallbtn{border:1px solid #a6d7df2a;background:#17425466;color:#bed5da;border-radius:99px;padding:7px 10px;font-size:9px;transition:.2s}.preset:hover,.preset.active,.smallbtn:hover{background:#2aa68d2a;border-color:#6ce0c0;color:#e1fff6}.metricgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.metric{padding:11px;border:1px solid #b3dce31c;background:#04192370;border-radius:12px;min-width:0}.mlabel{color:#94b4bd;font-size:9px;line-height:1.35}.mvalue{font-size:22px;font-weight:850;letter-spacing:-.05em;margin-top:5px;font-variant-numeric:tabular-nums}.mvalue small{font-size:9px;color:#8facb5;font-weight:500;letter-spacing:0}.meter{height:5px;background:#d4f5f30f;border-radius:8px;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;width:50%;background:linear-gradient(90deg,#37b6dd,#70e1bc);border-radius:8px;transition:width .35s}.explain{padding:12px 13px;background:linear-gradient(120deg,#0b3443,#0a2938);border:1px solid #78d5cd29;border-radius:13px;margin-top:10px}.explain h3{font-size:11px;margin:0 0 6px}.explain p{font-size:10px;line-height:1.7;color:#b4cdd3;margin:0}.ionpanel{display:flex;gap:10px;align-items:flex-start;padding:12px;background:#061d2b;border:1px solid #84d9d22b;border-radius:13px;margin-top:10px;min-height:96px}.ionball{height:38px;width:38px;border-radius:50%;flex:0 0 38px;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;box-shadow:inset 0 3px 9px #fff6,0 5px 16px #0006;background:radial-gradient(circle at 30% 23%,#fff,#5acfff 30%,#125b9a 100%)}.ionball.na{background:radial-gradient(circle at 30% 23%,#fff,#ffbd68 30%,#a84a1e 100%)}.ionball.cl{background:radial-gradient(circle at 30% 23%,#fff,#a4ef75 30%,#267448 100%)}.iontext b{font-size:11px}.iontext p{margin:5px 0 0;color:#aecbd1;font-size:10px;line-height:1.65}.sideactions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.smallbtn{border-radius:9px;padding:8px 10px}.smallbtn.primary{background:linear-gradient(130deg,#168c7b,#16617a);border-color:#60d7bf;color:white;font-weight:800}.bottomgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:15px}.infocard{padding:15px 17px}.infocard h3{font-size:12px;margin:0 0 7px}.infocard p{font-size:10px;line-height:1.75;color:#acc6ce;margin:0}.infocard b{color:#eafff8}.sources{margin-top:12px;font-size:9px;color:#809ea8;line-height:1.7}.sources a{color:#8bded2;text-decoration:none}.sources a:hover{text-decoration:underline}.footer{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:15px;color:#809da8;font-size:9px}.footer-actions{display:flex;gap:7px}.hidden{display:none!important}
+    @media(max-width:980px){.layout{grid-template-columns:1fr}.viewport{height:clamp(350px,60vw,570px)}.sidecard{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.sidehead{grid-column:1/-1}.sidecard .explain,.sidecard .ionpanel,.sidecard .metricgrid,.sidecard .presets,.sidecard .sideactions{grid-column:1/-1}}
+    @media(max-width:620px){.shell{padding:19px 12px 30px}header{display:block}.livepill{display:inline-flex;margin-top:13px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:10px 8px;font-size:10px}.layout{gap:11px}.viewport{height:390px;min-height:330px;margin:0 8px 9px}.stagehead{padding:14px 13px 10px}.stage-title{font-size:14px}.stage-desc{font-size:10px}.sidecard{display:block;padding:14px 12px}.bottomgrid{grid-template-columns:1fr}.footer{display:block}.footer-actions{margin-top:9px}.overlay-chip,.overlay-tip{font-size:9px}.stage-foot{padding:0 12px 12px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+  </style>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div>
+      <div class="brand"><div class="brandmark">🌱</div><div class="eyebrow">COASTAL ECOSYSTEM · INTERACTIVE 3D LAB</div></div>
+      <h1>맹그로브, 살아 움직이는 해안 방어선</h1>
+      <div class="intro">맹그로브의 지주근이 파도와 퇴적물에 어떤 영향을 주는지, 뿌리가 바닷물 속 염분의 유입을 어떻게 제한하는지 3D 공간에서 관찰해 보세요. 장면을 드래그해 회전하고, 휠이나 두 손가락으로 확대할 수 있습니다.</div>
+    </div>
+    <div class="livepill"><span class="live-dot"></span><span id="liveText">3D 시뮬레이션 실행 중</span></div>
+  </header>
+  <div class="topnote"><span>ⓘ</span><span><b>관찰 안내</b> · 이 웹앱은 작동 원리를 이해하기 위한 개념 모델입니다. 화면의 상대 지수는 실제 메콩델타의 현장 측정값이나 미래 예측값이 아닙니다. 3D 장면은 회전·확대·축소할 수 있습니다.</span></div>
+  <nav class="tabs" aria-label="시뮬레이션 선택">
+    <button class="tab active" data-view="erosion">🌊 01 해안 침식 완화</button>
+    <button class="tab" data-view="salt">🧪 02 뿌리의 염분 배제</button>
+  </nav>
+  <main class="layout">
+    <section class="stagecard">
+      <div class="stagehead"><div><div class="stage-title" id="sceneTitle">지주근이 물의 흐름을 늦추는 과정</div><div class="stage-desc" id="sceneDesc">물은 왼쪽에서 오른쪽으로 흐릅니다. 뿌리 주변에서 흐름이 갈라지고 퇴적물이 머무는 모습을 살펴보세요.</div></div><span class="scene-badge" id="sceneBadge">3D 해안 단면</span></div>
+      <div class="viewport" id="viewport">
+        <canvas id="world" aria-label="마우스 또는 터치로 회전하고 확대할 수 있는 맹그로브 3D 시뮬레이션"></canvas>
+        <div class="canvas-overlay"><div class="overlay-top"><span class="overlay-chip" id="overlayLeft">🌊 바닷물 유입</span><span class="overlay-chip" id="overlayRight">🌿 지주근 숲</span></div><div class="overlay-bottom"><span class="overlay-tip" id="overlayTip">드래그: 회전 · 스크롤: 확대/축소</span><span class="overlay-chip" id="particleCount">흐름 입자 실시간 표시</span></div></div>
+      </div>
+      <div class="stage-foot"><div class="legend" id="legend"><span class="leg"><i class="dot" style="background:#69d9f0;color:#69d9f0"></i>물의 흐름</span><span class="leg"><i class="dot" style="background:#d8a66c;color:#d8a66c"></i>퇴적물</span><span class="leg"><i class="dot" style="background:#a77b4d;color:#a77b4d"></i>지주근</span></div><span>마우스·터치로 3D 관찰</span></div>
+    </section>
+    <aside class="sidecard">
+      <div class="sidehead"><h2 id="controlTitle">환경 변수 조절</h2><span class="tinybadge">LIVE CONTROLS</span></div>
+      <div id="erosionControls">
+        <div class="control"><div class="ctop"><label for="speed">물의 유입 속도</label><strong id="speedVal">1.0 m/s</strong></div><input id="speed" type="range" min="0.2" max="2.5" step="0.1" value="1.0"><div class="hint">속도가 높아질수록 물 흐름과 퇴적물 이동이 빨라집니다.</div></div>
+        <div class="control"><div class="ctop"><label for="roots">맹그로브 뿌리 밀도</label><strong id="rootsVal">65%</strong></div><input id="roots" type="range" min="0" max="100" step="1" value="65"><div class="hint">뿌리 밀도를 높이면 흐름이 더 많이 분산되고 느려집니다.</div></div>
+        <div class="presets"><button class="preset" data-roots="0">맨땅 해안</button><button class="preset" data-roots="35">성긴 뿌리</button><button class="preset active" data-roots="65">보통 밀도</button><button class="preset" data-roots="95">빽빽한 뿌리</button></div>
+        <div class="metricgrid"><div class="metric"><div class="mlabel">맨땅 상대 침식 지수</div><div class="mvalue" id="bareMetric">48<small> / 100</small></div><div class="meter"><i id="bareMeter"></i></div></div><div class="metric"><div class="mlabel">맹그로브 해안 상대 침식 지수</div><div class="mvalue" id="rootMetric">28<small> / 100</small></div><div class="meter"><i id="rootMeter"></i></div></div><div class="metric"><div class="mlabel">뿌리 뒤 상대 유속 감소</div><div class="mvalue" id="flowMetric">42<small>%</small></div><div class="meter"><i id="flowMeter"></i></div></div><div class="metric"><div class="mlabel">퇴적물 포집 경향</div><div class="mvalue" id="sedMetric">보통</div><div class="meter"><i id="sedMeter"></i></div></div></div>
+        <div class="explain"><h3>🔎 지금 화면에서 볼 것</h3><p id="erosionExplain">뿌리 사이에서 파란 흐름 입자가 방향을 바꾸고, 모래색 입자가 뿌리 주변에 천천히 쌓입니다. 뿌리 밀도를 0%로 낮춰 차이를 비교해 보세요.</p></div>
+      </div>
+      <div id="saltControls" class="hidden">
+        <div class="control"><div class="ctop"><label for="salinity">바닷물 염분 농도</label><strong id="salinityVal">35 PSU</strong></div><input id="salinity" type="range" min="5" max="45" step="1" value="35"><div class="hint">염분 농도가 높아지면 바깥쪽에 표시되는 소금 이온 입자가 많아집니다.</div></div>
+        <div class="control"><div class="ctop"><label for="barrier">뿌리의 염분 배제 강도</label><strong id="barrierVal">80%</strong></div><input id="barrier" type="range" min="0" max="100" step="1" value="80"><div class="hint">뿌리 조직의 선택적 투과·여과 작용을 하나의 상대 변수로 단순화했습니다.</div></div>
+        <div class="presets"><button class="preset" data-barrier="20">약한 배제</button><button class="preset active" data-barrier="80">강한 배제</button><button class="preset" data-barrier="95">매우 강한 배제</button></div>
+        <div class="metricgrid"><div class="metric"><div class="mlabel">물 분자의 상대 이동</div><div class="mvalue" id="waterMetric">92<small> / 100</small></div><div class="meter"><i id="waterMeter"></i></div></div><div class="metric"><div class="mlabel">소금 이온의 상대 유입</div><div class="mvalue" id="saltMetric">26<small> / 100</small></div><div class="meter"><i id="saltMeter"></i></div></div></div>
+        <div class="ionpanel" aria-live="polite"><div class="ionball" id="ionBall">?</div><div class="iontext"><b id="ionTitle">입자를 클릭해 보세요</b><p id="ionDescription">움직이는 H₂O, Na⁺, Cl⁻ 입자 중 하나를 클릭하면 전하와 뿌리 조직을 통과하는 과정에 대한 설명이 표시됩니다.</p></div></div>
+        <div class="presets"><button class="preset" data-ion="water">🔵 H₂O 물 분자</button><button class="preset" data-ion="na">🟠 Na⁺ 나트륨</button><button class="preset" data-ion="cl">🟢 Cl⁻ 염화물</button></div>
+        <div class="explain"><h3>⚡ 꼭 기억할 점</h3><p>Na⁺는 양전하이므로 음전하 표면에서 직접 밀려나는 것이 아닙니다. 실제 염분 배제의 핵심은 뿌리 조직의 선택적 투과성·초여과와 막 수송입니다. 전하 효과는 이온의 국소적 상호작용을 설명하는 보조 개념으로만 나타냈습니다.</p></div>
+      </div>
+      <div class="sideactions"><button class="smallbtn" id="resetView">⟳ 시점 초기화</button><button class="smallbtn" id="pause">Ⅱ 일시정지</button><button class="smallbtn primary" id="resetAll">↺ 변수 초기화</button></div>
+    </aside>
+  </main>
+  <section class="bottomgrid">
+    <div class="infocard"><h3>🌱 지주근과 해안 침식</h3><p>맹그로브의 지주근은 물의 흐름을 분산시키고 흐름에 저항을 줍니다. 물의 운동이 약해지는 구간에서는 토양 입자의 이동이 줄고, 부유 퇴적물이 뿌리 주변에 가라앉기 쉬워집니다.</p></div>
+    <div class="infocard"><h3>🧬 뿌리의 염분 배제</h3><p>일부 맹그로브는 뿌리에서 물을 흡수하면서 과도한 염분이 물관으로 들어오는 것을 제한합니다. 이 과정에는 뿌리의 물리적 장벽, 선택적 막 투과와 수송 단백질 등이 관여합니다. 종마다 염분 배제·분비 전략은 다를 수 있습니다.</p></div>
+  </section>
+  <div class="sources">과학적 배경: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8693430/" target="_blank" rel="noopener">맹그로브의 염분 적응 기작 리뷰 (2021)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4332601/" target="_blank" rel="noopener">맹그로브의 수분 균형과 염분 배제 리뷰 (2015)</a><br>교육용 개념 시각화이며 특정 종이나 현장의 실제 염분 배제율·침식률을 계산하지 않습니다.</div>
+  <footer class="footer"><span>MANGROVE LAB · 3D INTERACTIVE SCIENCE</span><span>웹에서 직접 조작하고 관찰해 보세요.</span></footer>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = id => document.getElementById(id);
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const lerp = (a,b,t) => a + (b-a)*t;
+const state = {view:'erosion', speed:1, roots:65, salinity:35, barrier:80, paused:false, t:0};
+const visual = {...state};
+const canvas = $('world');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#082333');
+scene.fog = new THREE.FogExp2('#082333', .025);
+const camera = new THREE.PerspectiveCamera(44, 1, .1, 100);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = .06; controls.enablePan = true; controls.minDistance = 7; controls.maxDistance = 24; controls.maxPolarAngle = Math.PI * .49; controls.autoRotate = true; controls.autoRotateSpeed = .35;
+scene.add(new THREE.HemisphereLight('#b9f2ff','#223b2d',2.0));
+const keyLight = new THREE.DirectionalLight('#fff0d2',3.0); keyLight.position.set(6,10,7); keyLight.castShadow=true; keyLight.shadow.mapSize.set(2048,2048); keyLight.shadow.camera.left=-12; keyLight.shadow.camera.right=12; keyLight.shadow.camera.top=12; keyLight.shadow.camera.bottom=-12; scene.add(keyLight);
+const fillLight = new THREE.PointLight('#48c8dc',65,22); fillLight.position.set(-5,4,-3); scene.add(fillLight);
+const rimLight = new THREE.PointLight('#73e9bf',45,18); rimLight.position.set(2,5,5); scene.add(rimLight);
+const erosionGroup = new THREE.Group(), saltGroup = new THREE.Group(); scene.add(erosionGroup, saltGroup);
+saltGroup.visible = false;
+const raycaster = new THREE.Raycaster(); const pointer = new THREE.Vector2();
+let clickable = [], saltParticles = [], currentParticles = [], sedimentParticles = [], rootBranches = [], waterMeshes = [];
+let lastFrame = performance.now();
+
+function mat(color, roughness=.7, metalness=.0, extra={}) { return new THREE.MeshStandardMaterial({color,roughness,metalness,...extra}); }
+function addBox(parent, size, pos, material, cast=true, receive=true){const m=new THREE.Mesh(new THREE.BoxGeometry(...size),material);m.position.set(...pos);m.castShadow=cast;m.receiveShadow=receive;parent.add(m);return m;}
+function addSphere(parent, radius, pos, material, seg=18){const m=new THREE.Mesh(new THREE.SphereGeometry(radius,seg,Math.max(10,seg-4)),material);m.position.set(...pos);m.castShadow=true;parent.add(m);return m;}
+function makeLabel(text, color='#eafff8', bg='rgba(5,25,38,.82)'){
+  const c=document.createElement('canvas');c.width=512;c.height=160;const x=c.getContext('2d');
+  x.fillStyle=bg;x.beginPath();x.roundRect(8,18,496,124,34);x.fill();x.strokeStyle='rgba(190,240,235,.4)';x.lineWidth=4;x.stroke();
+  x.font='700 48px system-ui, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle=color;x.fillText(text,256,81);
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));sprite.scale.set(2.2,.69,1);return sprite;
+}
+function addWater(parent, centerX, width, depth, y=.04){
+  const geo=new THREE.PlaneGeometry(width,depth,72,54);geo.rotateX(-Math.PI/2);
+  const material=new THREE.MeshPhysicalMaterial({color:'#168da1',roughness:.18,metalness:.08,transparent:true,opacity:.76,side:THREE.DoubleSide,clearcoat:.9,clearcoatRoughness:.13});
+  const mesh=new THREE.Mesh(geo,material);mesh.position.set(centerX,y,0);mesh.receiveShadow=true;mesh.userData.waveBase=geo.attributes.position.array.slice();parent.add(mesh);waterMeshes.push(mesh);
+  const volume=addBox(parent,[width,.65,depth],[centerX,-.31,0],new THREE.MeshStandardMaterial({color:'#07536a',transparent:true,opacity:.32,roughness:.2,metalness:.1}),false,false);
+  return mesh;
+}
+function makeGround(parent){
+  const seabed=addBox(parent,[16,.45,11],[0,-.55,0],mat('#927552',.94),false,true);seabed.receiveShadow=true;
+  const sand=addBox(parent,[7,.72,9],[2.5,-.23,0],mat('#b99464',.98),false,true);sand.receiveShadow=true;
+  // fine sand ridges on the sloping intertidal edge
+  for(let i=0;i<9;i++){const ridge=addBox(parent,[.13,.05,8.8],[-1.06+i*.23,-.08+i*.02,0],mat(i%2?'#c6a174':'#a98252',1),false,true);ridge.rotation.z=-.12;}
+}
+function buildTree(parent,x,z,scale=1){
+  const trunkMat=mat('#684b31',.88), branchMat=mat('#805a39',.85), leafMats=[mat('#286b50',.78),mat('#347d58',.8),mat('#43885d',.82)];
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.19*scale,.34*scale,3.4*scale,12),trunkMat);trunk.position.set(x,1.45*scale,z);trunk.castShadow=true;parent.add(trunk);
+  const crown=new THREE.Group();crown.position.set(x,3.05*scale,z);parent.add(crown);
+  for(let i=0;i<19;i++){
+    const a=i*2.399, r=.3+((i*7)%9)*.075;
+    const leaf=new THREE.Mesh(new THREE.IcosahedronGeometry((.42+((i*11)%6)*.035)*scale,1),leafMats[i%3]);
+    leaf.position.set(Math.cos(a)*r*scale,Math.sin(a*.7)*.32*scale,(Math.sin(a)*r)*scale);leaf.scale.set(1.15,.8,1);leaf.castShadow=true;crown.add(leaf);
+  }
+  // visible, tapered stilt roots in graceful curved trajectories
+  const localRoots=[];
+  for(let i=0;i<13;i++){
+    const a=(i/13)*Math.PI*2 + .17;
+    const reach=(1.0+((i*7)%5)*.18)*scale;
+    const sx=x+Math.cos(a)*.12, sz=z+Math.sin(a)*.12;
+    const ex=x-Math.max(.55,reach*.78), ez=z+Math.sin(a)*reach;
+    const points=[new THREE.Vector3(sx,1.10*scale,sz),new THREE.Vector3(sx-.20, .78*scale,sz+Math.sin(a)*.17),new THREE.Vector3(ex+.33,.30*scale,ez*.82+z*.18),new THREE.Vector3(ex,.06,ez)];
+    const curve=new THREE.CatmullRomCurve3(points);const radius=(.075+((i*3)%4)*.012)*scale;
+    const geometry=new THREE.TubeGeometry(curve,24,radius,9,false);
+    const root=new THREE.Mesh(geometry,branchMat);root.castShadow=true;root.receiveShadow=true;parent.add(root);localRoots.push(root);
+  }
+  return {trunk,crown,roots:localRoots};
+}
+function buildErosion(){
+  makeGround(erosionGroup);
+  const water=addWater(erosionGroup,-5.35,8.2,9.2,.02);
+  // gentle underwater glimmer lines
+  const currentLineMat=new THREE.MeshBasicMaterial({color:'#70e5ef',transparent:true,opacity:.16});
+  for(let i=0;i<8;i++){const g=new THREE.TorusGeometry(1.1+i*.28,.012,5,90,Math.PI*.9);g.rotation.x=Math.PI/2;g.position.set(-5.3,.13,-3.2+i*.9);erosionGroup.add(g);}
+  const trees=[buildTree(erosionGroup,-.15,-1.8,1),buildTree(erosionGroup,.45,.9,.92),buildTree(erosionGroup,1.15,2.65,.82)];
+  rootBranches=trees.flatMap(t=>t.roots);
+  // make the root system respond to density by gradually revealing branches
+  rootBranches.forEach((r,i)=>{r.userData.rootIndex=i;});
+  for(const [text,pos,color] of [['OPEN WATER',[-6.0,1.05,-3.5],'#d2f6ff'],['ROOT ZONE',[-.2,3.8,-2.0],'#d8ffe8'],['SEDIMENT',[2.3,.45,3.4],'#ffe0ad']]){const s=makeLabel(text,color);s.position.set(...pos);erosionGroup.add(s);}
+  // flow particles
+  const flowMat= new THREE.MeshStandardMaterial({color:'#7eeaff',emissive:'#1b9cbf',emissiveIntensity:1.4,roughness:.2,metalness:.1});
+  for(let i=0;i<62;i++){const p=addSphere(erosionGroup,.035+(i%4)*.008,[-9+Math.random()*7,.2+Math.random()*.85,-4.1+Math.random()*8.2],flowMat,10);p.userData.phase=Math.random()*Math.PI*2;p.userData.speed=.7+Math.random()*.7;currentParticles.push(p);}
+  const sedimentMat=new THREE.MeshStandardMaterial({color:'#d8ad78',roughness:.94});
+  for(let i=0;i<65;i++){const p=addSphere(erosionGroup,.025+Math.random()*.022,[-8.5+Math.random()*7,-.02+Math.random()*.16,-4.2+Math.random()*8.4],sedimentMat,8);p.userData.phase=Math.random()*6.28;p.userData.speed=.15+Math.random()*.4;sedimentParticles.push(p);}
+  // sparse pebble details along the mudflat
+  for(let i=0;i<70;i++){const m=addSphere(erosionGroup,.025+Math.random()*.07,[ -1.3+Math.random()*7,-.02, -4.3+Math.random()*8.6],mat(i%3?'#a9875e':'#d0b084',1),7);m.scale.y=.4;}
+  erosionGroup.userData.water=water;
+}
+
+function buildSalt(){
+  // background base and brackish water volume
+  addBox(saltGroup,[11,.55,8],[0,-1.45,0],mat('#536f62',.95),false,true);
+  const water=addWater(saltGroup,-3.2,6.3,7.9,-1.13);
+  const outer=addBox(saltGroup,[6.15,2.3,7.7],[-3.0,-.15,0],new THREE.MeshPhysicalMaterial({color:'#087b9a',transparent:true,opacity:.18,roughness:.14,metalness:.05,side:THREE.DoubleSide}),false,false);
+  // root cross-section / selective barrier, modeled as a layered 3D tissue wall
+  const tissueMat=new THREE.MeshPhysicalMaterial({color:'#579f75',roughness:.38,metalness:.05,transparent:true,opacity:.95,clearcoat:.55});
+  const innerMat=new THREE.MeshStandardMaterial({color:'#c5df9b',roughness:.45,metalness:.05});
+  addBox(saltGroup,[.52,4.1,6.0],[0,.35,0],tissueMat,true,true);
+  addBox(saltGroup,[.12,3.35,5.5],[.34,.35,0],innerMat,true,true);
+  const cortex=addBox(saltGroup,[2.7,2.7,4.9],[2.05,.1,0],new THREE.MeshPhysicalMaterial({color:'#1e755b',transparent:true,opacity:.28,roughness:.25,side:THREE.DoubleSide}),false,false);
+  // membrane bands
+  for(let i=0;i<7;i++){const band=addBox(saltGroup,[.07,3.5,.035],[-.24+i*.08,.35,-2.5+i*.83],mat(i%2?'#b9e7a6':'#e3f5b7',.45,.05,{emissive:'#397d5a',emissiveIntensity:.23}),false,false);}
+  // negative-charge markers along seawater-facing tissue surface
+  for(let y=-1.1;y<2.1;y+=.63){for(let z=-2.25;z<=2.3;z+=1.1){const mark=makeLabel('−','#baf9db','rgba(15,74,58,.86)');mark.scale.set(.42,.28,1);mark.position.set(-.39,y,z);saltGroup.add(mark);}}
+  const outerLabel=makeLabel('바닷물 · Na⁺ / Cl⁻','#d6f6ff');outerLabel.scale.set(2.8,.62,1);outerLabel.position.set(-3.25,2.35,-2.5);saltGroup.add(outerLabel);
+  const innerLabel=makeLabel('뿌리 안쪽 · 물관 방향','#e4ffd9');innerLabel.scale.set(2.7,.62,1);innerLabel.position.set(2.7,2.25,-2.4);saltGroup.add(innerLabel);
+  // water / ion particles with clickable labels
+  const defs=[
+    {kind:'water',n:16,color:'#55cfff',radius:.13,label:'H₂O',name:'물 분자',desc:'물 분자는 뿌리의 수분 흡수 경로를 따라 안쪽으로 이동할 수 있습니다. 실제 이동은 수분 퍼텐셜과 아쿠아포린 등 막 단백질의 조절을 받습니다.',foot:'파란색 입자는 개념적으로 물의 이동 경로를 나타냅니다.'},
+    {kind:'na',n:15,color:'#ffad58',radius:.155,label:'Na⁺',name:'나트륨 이온',desc:'Na⁺는 양전하를 띱니다. 음전하 표면에 단순히 밀려나는 것이 아니라, 뿌리의 선택적 장벽과 수송 조절에 의해 물관으로 들어가는 양이 제한됩니다.',foot:'주황색 입자는 나트륨 이온입니다. 음전하 표면이 Na⁺를 직접 밀어낸다고 해석하지 마세요.'},
+    {kind:'cl',n:15,color:'#9ce66c',radius:.155,label:'Cl⁻',name:'염화 이온',desc:'Cl⁻는 음전하를 띱니다. 전하를 띤 표면과 국소적인 전기적 상호작용을 할 수 있지만, 실제 염분 배제는 뿌리 조직의 선택적 투과성과 물리적 장벽 등 복합적인 과정으로 설명해야 합니다.',foot:'초록색 입자는 염화 이온입니다. 표면 전하만으로 전체 과정을 설명할 수는 없습니다.'}
+  ];
+  let idx=0;
+  for(const def of defs){
+    const color=new THREE.Color(def.color);
+    for(let i=0;i<def.n;i++){
+      const g=new THREE.Group();
+      const body=addSphere(g,def.radius,[0,0,0],new THREE.MeshPhysicalMaterial({color,roughness:.18,metalness:.08,emissive:color,emissiveIntensity:.16,clearcoat:1}),20);
+      if(def.kind==='water'){
+        const hmat=mat('#d7f6ff',.23,0,{emissive:'#3f9ec5',emissiveIntensity:.25});
+        const h1=addSphere(g,.07,[-.1,-.055,0],hmat,12),h2=addSphere(g,.07,[.1,-.055,0],hmat,12);h1.position.y=.08;h2.position.y=.08;
+      }
+      const label=makeLabel(def.label,'#ffffff',def.kind==='na'?'rgba(135,66,24,.92)':def.kind==='cl'?'rgba(44,104,45,.92)':'rgba(13,85,126,.92)');label.scale.set(.55,.18,1);label.position.set(0,.29,0);g.add(label);
+      const glow=new THREE.Mesh(new THREE.SphereGeometry(def.radius*1.9,16,12),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.12,depthWrite:false}));g.add(glow);
+      g.userData={kind:def.kind,name:def.name,description:def.desc,foot:def.foot,id:idx++,baseX:-4.2-Math.random()*1.5,baseY:-.1+Math.random()*2.15,baseZ:-3+Math.random()*6,phase:Math.random()*6.28,pace:.35+Math.random()*.3,mode:'approach',passed:false};
+      g.position.set(g.userData.baseX,g.userData.baseY,g.userData.baseZ);saltGroup.add(g);saltParticles.push(g);clickable.push(g);
+    }
+  }
+  // soft floating bubbles in the water column
+  const bubbleMat=new THREE.MeshBasicMaterial({color:'#b7f5ff',transparent:true,opacity:.28});
+  for(let i=0;i<22;i++){const b=addSphere(saltGroup,.025+Math.random()*.03,[-5+Math.random()*4,-.6+Math.random()*2,-3+Math.random()*6],bubbleMat,8);b.userData.phase=Math.random()*6.28;b.userData.rate=.3+Math.random()*.4;b.userData.isBubble=true;saltParticles.push(b);}
+  saltGroup.userData.water=water;
+}
+
+buildErosion(); buildSalt();
+function setCamera(view){
+  if(view==='erosion'){camera.position.set(9.2,7.4,11.8);controls.target.set(-1.1,.75,0);}
+  else{camera.position.set(8.8,5.7,10.7);controls.target.set(-.1,.15,0);}
+  camera.updateProjectionMatrix();controls.update();
+}
+setCamera('erosion');
+function resize(){const r=$('viewport').getBoundingClientRect();const w=Math.max(280,r.width),h=Math.max(300,r.height);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe($('viewport'));resize();
+
+const info={
+ water:{badge:'H₂O',cls:'',title:'물 분자 · H₂O',desc:'물 분자는 뿌리의 수분 흡수 경로를 따라 안쪽으로 이동할 수 있습니다. 실제 이동은 수분 퍼텐셜과 아쿠아포린 등 막 단백질의 조절을 받습니다.'},
+ na:{badge:'Na⁺',cls:'na',title:'나트륨 이온 · Na⁺',desc:'Na⁺는 양전하를 띱니다. 음전하 표면에 단순히 밀려나는 것이 아니라, 뿌리의 선택적 장벽과 수송 조절에 의해 물관으로 들어가는 양이 제한됩니다.'},
+ cl:{badge:'Cl⁻',cls:'cl',title:'염화 이온 · Cl⁻',desc:'Cl⁻는 음전하를 띱니다. 전하를 띤 표면과 국소적인 전기적 상호작용을 할 수 있지만, 실제 염분 배제는 뿌리 조직의 선택적 투과성과 물리적 장벽 등 복합적인 과정으로 설명해야 합니다.'}
+};
+function showIon(kind){const d=info[kind];if(!d)return;$('ionBall').textContent=d.badge;$('ionBall').className='ionball '+d.cls;$('ionTitle').textContent=d.title;$('ionDescription').textContent=d.desc;}
+function updateErosionUI(){
+  const v=state.speed,r=state.roots;const bare=clamp(Math.round(20+v*22),12,90);const reduction=Math.round(r*.62);const protectedIndex=clamp(Math.round(bare*(1-reduction/100)),2,95);const capture=clamp(Math.round(r*.83),0,90);
+  $('speedVal').textContent=v.toFixed(1)+' m/s';$('rootsVal').textContent=r+'%';
+  $('bareMetric').innerHTML=bare+'<small> / 100</small>';$('rootMetric').innerHTML=protectedIndex+'<small> / 100</small>';$('flowMetric').innerHTML=reduction+'<small>%</small>';$('sedMetric').textContent=capture<25?'낮음':capture<60?'보통':'높음';
+  $('bareMeter').style.width=bare+'%';$('rootMeter').style.width=protectedIndex+'%';$('flowMeter').style.width=reduction+'%';$('sedMeter').style.width=capture+'%';
+  $('erosionExplain').textContent=r===0?'뿌리가 없는 상태입니다. 흐름 입자는 해안 쪽으로 비교적 곧게 이동하고 퇴적물이 머무를 구조가 적습니다.':'뿌리 사이에서 흐름 입자가 방향을 바꾸고, 모래색 입자가 뿌리 주변에 머물 가능성이 커집니다. 뿌리 밀도를 0%로 낮춰 비교해 보세요.';
+  document.querySelectorAll('[data-roots]').forEach(b=>b.classList.toggle('active',+b.dataset.roots===r));
+}
+function updateSaltUI(){
+  const s=state.salinity,b=state.barrier;const waterPass=clamp(Math.round(78+b*.16),0,100);const saltIn=clamp(Math.round((100-b)*.72*(.65+s/70)),0,100);
+  $('salinityVal').textContent=s+' PSU';$('barrierVal').textContent=b+'%';$('waterMetric').innerHTML=waterPass+'<small> / 100</small>';$('saltMetric').innerHTML=saltIn+'<small> / 100</small>';$('waterMeter').style.width=waterPass+'%';$('saltMeter').style.width=saltIn+'%';
+  document.querySelectorAll('[data-barrier]').forEach(x=>x.classList.toggle('active',+x.dataset.barrier===b));
+  document.querySelectorAll('[data-ion]').forEach(x=>x.classList.toggle('active',false));
+}
+$('speed').addEventListener('input',e=>{state.speed=+e.target.value;updateErosionUI();});
+$('roots').addEventListener('input',e=>{state.roots=+e.target.value;updateErosionUI();});
+$('salinity').addEventListener('input',e=>{state.salinity=+e.target.value;updateSaltUI();});
+$('barrier').addEventListener('input',e=>{state.barrier=+e.target.value;updateSaltUI();});
+document.querySelectorAll('[data-roots]').forEach(b=>b.addEventListener('click',()=>{$('roots').value=b.dataset.roots;state.roots=+b.dataset.roots;updateErosionUI();}));
+document.querySelectorAll('[data-barrier]').forEach(b=>b.addEventListener('click',()=>{$('barrier').value=b.dataset.barrier;state.barrier=+b.dataset.barrier;updateSaltUI();}));
+document.querySelectorAll('[data-ion]').forEach(b=>b.addEventListener('click',()=>showIon(b.dataset.ion)));
+function switchView(view){state.view=view;erosionGroup.visible=view==='erosion';saltGroup.visible=view==='salt';$('erosionControls').classList.toggle('hidden',view!=='erosion');$('saltControls').classList.toggle('hidden',view!=='salt');$('sceneTitle').textContent=view==='erosion'?'지주근이 물의 흐름을 늦추는 과정':'뿌리 조직이 소금 이온의 유입을 제한하는 과정';$('sceneDesc').textContent=view==='erosion'?'물은 왼쪽에서 오른쪽으로 흐릅니다. 뿌리 주변에서 흐름이 갈라지고 퇴적물이 머무는 모습을 살펴보세요.':'바닷물의 물 분자와 이온이 뿌리 장벽에 접근합니다. 입자를 클릭해 서로 다른 이동 특성을 확인해 보세요.';$('sceneBadge').textContent=view==='erosion'?'3D 해안 단면':'3D 뿌리 조직 확대';$('overlayLeft').textContent=view==='erosion'?'🌊 바닷물 유입':'🌊 바닷물 · Na⁺ / Cl⁻';$('overlayRight').textContent=view==='erosion'?'🌿 지주근 숲':'🌱 선택적 뿌리 장벽';$('overlayTip').textContent=view==='erosion'?'드래그: 회전 · 스크롤: 확대/축소':'입자를 클릭: 설명 보기 · 드래그: 회전';$('particleCount').textContent=view==='erosion'?'흐름·퇴적물 입자':'H₂O · Na⁺ · Cl⁻ 입자';$('legend').innerHTML=view==='erosion'?'<span class="leg"><i class="dot" style="background:#69d9f0;color:#69d9f0"></i>물의 흐름</span><span class="leg"><i class="dot" style="background:#d8a66c;color:#d8a66c"></i>퇴적물</span><span class="leg"><i class="dot" style="background:#a77b4d;color:#a77b4d"></i>지주근</span>':'<span class="leg"><i class="dot" style="background:#55cfff;color:#55cfff"></i>H₂O</span><span class="leg"><i class="dot" style="background:#ffad58;color:#ffad58"></i>Na⁺</span><span class="leg"><i class="dot" style="background:#9ce66c;color:#9ce66c"></i>Cl⁻</span>';
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===view));setCamera(view);}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+
+function animateErosion(dt,t){
+  const speed=lerp(visual.speed,state.speed,.055),roots=lerp(visual.roots,state.roots,.055);visual.speed=speed;visual.roots=roots;
+  const visibleRoots=Math.round(rootBranches.length*roots/100);rootBranches.forEach((r,i)=>{r.visible=i<visibleRoots;});
+  // As prop-root density increases, currents decelerate and weave between roots.
+  for(const p of currentParticles){p.userData.phase+=dt*(1.2+speed);p.position.x+=dt*(.75+speed*.6)*(1-roots/100*.56);p.position.y=.24+Math.sin(t*1.6+p.userData.phase)*.19;p.position.z+=Math.sin(t*1.5+p.userData.phase)*dt*(.18+roots/100*.4);if(roots>5&&p.position.x>-2.5){p.position.z+=Math.sin(p.userData.phase*1.4)*dt*(roots/100)*1.1;}if(p.position.x>-0.7||p.position.z>4.7||p.position.z< -4.7){p.position.x=-9-Math.random()*1.3;p.position.z=-4.2+Math.random()*8.4;}}
+  for(const p of sedimentParticles){p.position.x+=dt*(.18+speed*.2)*(1-roots/100*.83);p.position.y=-.08+Math.max(0,Math.sin(t*1.4+p.userData.phase))*.08*(1-roots/100*.7);p.position.z+=Math.sin(t*.7+p.userData.phase)*dt*.1;if(roots>20&&p.position.x>-2.15){p.position.x-=dt*(roots/100)*.28;p.position.y=-.12+Math.abs(Math.sin(p.userData.phase+t))*.05;}if(p.position.x>-1.2){p.position.x=-8.4-Math.random()*1.1;p.position.z=-4.2+Math.random()*8.4;}}
+}
+function animateSalt(dt,t){
+  visual.barrier=lerp(visual.barrier,state.barrier,.05);visual.salinity=lerp(visual.salinity,state.salinity,.05);
+  let ions=0;for(const p of saltParticles){
+    if(p.userData.isBubble){p.position.y+=dt*p.userData.rate;p.position.x+=Math.sin(t+p.userData.phase)*dt*.05;if(p.position.y>1.3){p.position.y=-1.1;p.position.x=-5+Math.random()*4;}continue;}
+    const d=p.userData;ions++;
+    const abundance=clamp((visual.salinity-5)/40,.2,1.25);const baseSpeed=d.pace*(d.kind==='water'?1.05:.72)*(.7+abundance*.25);
+    d.phase+=dt*2.2;p.rotation.y+=dt*1.2;p.position.y+=Math.sin(t*1.7+d.phase)*dt*.16;p.position.z+=Math.cos(t+d.phase)*dt*.12;
+    if(d.mode==='approach'){
+      d.baseX+=baseSpeed*dt;
+      if(d.baseX>-.62){
+        if(d.kind==='water'){d.mode='pass';}
+        else {const threshold=visual.barrier;const allow=((d.id*37)%100)>threshold;if(allow){d.mode='pass';}else{d.mode=d.kind==='cl'?'repel':'filter';}}
+      }
+    } else if(d.mode==='repel'){
+      d.baseX-=dt*(.8+visual.barrier/100*.6);d.baseZ+=Math.sin(d.phase*2)*dt*.28;
+      if(d.baseX< -4.9){d.baseX=-4.4-Math.random()*1.2;d.mode='approach';d.baseY=-.1+Math.random()*2.15;d.baseZ=-3+Math.random()*6;}
+    } else if(d.mode==='filter'){
+      d.baseX-=dt*(.42+visual.barrier/100*.32);d.baseZ+=Math.sin(d.phase*1.5)*dt*.14;
+      if(d.baseX< -4.9){d.mode='approach';d.baseX=-4.2-Math.random()*1.4;d.baseZ=-3+Math.random()*6;}
+    } else if(d.mode==='pass'){
+      d.baseX+=dt*(d.kind==='water'?1.25:.7);
+      if(d.baseX>4.3){d.baseX=-4.2-Math.random()*1.5;d.mode='approach';d.baseY=-.1+Math.random()*2.15;d.baseZ=-3+Math.random()*6;}
+    }
+    p.position.x=d.baseX;p.position.y=d.baseY+Math.sin(t*1.2+d.phase)*.12;p.position.z=d.baseZ;
+  }
+}
+function onPointerDown(e){const rect=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickable,true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.kind)o=o.parent;if(o&&o.userData.kind){showIon(o.userData.kind);$('ionTitle').textContent=o.userData.name+' · '+(o.userData.kind==='na'?'Na⁺':o.userData.kind==='cl'?'Cl⁻':'H₂O');$('ionDescription').textContent=o.userData.description;$('ionBall').textContent=o.userData.kind==='na'?'Na⁺':o.userData.kind==='cl'?'Cl⁻':'H₂O';$('ionBall').className='ionball '+(o.userData.kind==='na'?'na':o.userData.kind==='cl'?'cl':'');}}}
+renderer.domElement.addEventListener('pointerdown',onPointerDown);
+$('pause').addEventListener('click',()=>{state.paused=!state.paused;$('pause').textContent=state.paused?'▶ 재생':'Ⅱ 일시정지';$('liveText').textContent=state.paused?'애니메이션 일시정지':'3D 시뮬레이션 실행 중';});
+$('resetView').addEventListener('click',()=>setCamera(state.view));
+$('resetAll').addEventListener('click',()=>{state.speed=1;state.roots=65;state.salinity=35;state.barrier=80;$('speed').value=1;$('roots').value=65;$('salinity').value=35;$('barrier').value=80;updateErosionUI();updateSaltUI();});
+updateErosionUI();updateSaltUI();showIon('water');
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.04,(now-lastFrame)/1000);lastFrame=now;if(!state.paused){state.t+=dt;for(const water of waterMeshes){const a=water.geometry.attributes.position,base=water.userData.waveBase;for(let i=0;i<a.count;i++){const x=base[i*3],z=base[i*3+2];a.array[i*3+1]=Math.sin(x*1.2+state.t*1.3)*.055+Math.sin(z*1.7-state.t*1.1)*.035;}a.needsUpdate=true;water.geometry.computeVertexNormals();}if(state.view==='erosion')animateErosion(dt,state.t);else animateSalt(dt,state.t);}controls.update();renderer.render(scene,camera);}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
